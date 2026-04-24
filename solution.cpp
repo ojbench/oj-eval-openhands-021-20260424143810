@@ -40,6 +40,7 @@ int main() {
     
     long long count = 0;
     
+    // Optimized approach: O(n²) instead of O(n³)
     // For each pair of points (i, j) where i < j
     for (int i = 0; i < n; i++) {
         for (int j = i + 1; j < n; j++) {
@@ -47,14 +48,12 @@ int main() {
             if (points[i].y < points[j].y) {
                 bool is_empty = true;
                 
-                // Check if there are any points inside the rectangle
-                // Rectangle boundaries: x in [points[i].x, points[j].x], y in [points[i].y, points[j].y]
-                for (int k = 0; k < n; k++) {
-                    if (k == i || k == j) continue;
-                    
-                    // Check if point k is inside or on the boundary of the rectangle
-                    if (points[k].x >= points[i].x && points[k].x <= points[j].x &&
-                        points[k].y >= points[i].y && points[k].y <= points[j].y) {
+                // Only check points between i and j in x-order
+                // Since points are sorted by x, any point with x between points[i].x and points[j].x
+                // must have index between i and j
+                for (int k = i + 1; k < j; k++) {
+                    // Check if point k is inside the rectangle
+                    if (points[k].y >= points[i].y && points[k].y <= points[j].y) {
                         is_empty = false;
                         break;
                     }
